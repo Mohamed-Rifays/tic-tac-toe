@@ -1,0 +1,44 @@
+import { useState } from "react"
+
+const initialGameboard = [
+    [null, null, null],
+    [null, null, null],
+    [null, null, null]
+]
+
+export default function GameBoard() {
+    const [gameboard, setGameboard] = useState(initialGameboard);
+    
+
+    function handleCellClick(rowIndex, cellIndex) {
+        
+        setGameboard(prevGameboard => {
+            const newGameboard = [...prevGameboard];
+            newGameboard[rowIndex][cellIndex] = "X";
+            return newGameboard;
+        });
+    }
+
+    return (
+        <ol id="game-board">
+            {gameboard.map((row, rowIndex) => (
+                <li key={rowIndex} >
+                    <ol>
+                    {row.map((playerSymbol, cellIndex) => (
+                        <li key={cellIndex} className="game-cell">
+                        <button key={cellIndex} className="game-cell" onClick={() => handleCellClick(rowIndex, cellIndex)}>
+                            {playerSymbol}
+                        </button>
+                        </li>
+                       
+                    ))}
+                    </ol> 
+                </li>
+            ))}
+        </ol>
+    )
+}
+
+
+
+
