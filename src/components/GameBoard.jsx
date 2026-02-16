@@ -6,17 +6,22 @@ const initialGameboard = [
     [null, null, null]
 ]
 
-export default function GameBoard() {
+export default function GameBoard({ onPlayerChange, currentPlayer }) {
     const [gameboard, setGameboard] = useState(initialGameboard);
     
 
     function handleCellClick(rowIndex, cellIndex) {
         
         setGameboard(prevGameboard => {
-            const newGameboard = [...prevGameboard];
-            newGameboard[rowIndex][cellIndex] = "X";
+            console.log([...prevGameboard]);
+            
+            const newGameboard = [...prevGameboard.map(row => [...row])];
+            console.log(newGameboard);
+          
+            newGameboard[rowIndex][cellIndex] = currentPlayer;
             return newGameboard;
         });
+        onPlayerChange();
     }
 
     return (
