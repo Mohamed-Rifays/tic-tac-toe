@@ -1,17 +1,21 @@
 import { useState } from "react";
 
-export default function Player({ name, symbol, isActive }) {
+export default function Player({ name, symbol, isActive, onNameChange }) {
     const [isEditing, setIsEditing] = useState(false);
     
     const [playerName, setPlayerName] = useState(name);
 
     function handleEditClick() {
-        setIsEditing(editing => !editing);
+        setIsEditing(prev => !prev);
     }
 
-    // function handleSaveClick() {
-    //     setIsEditing(false);
-    // }
+    function handleSaveClick() {
+        setIsEditing(false);
+        onNameChange(symbol, playerName);
+    }
+
+        
+    
 
     function handleNameChange(event) {
         setPlayerName(event.target.value);
@@ -28,7 +32,8 @@ export default function Player({ name, symbol, isActive }) {
                         onChange={handleNameChange}
                     />)}<span className="player-symbol">{symbol}</span>
             </span>
-           <button onClick={handleEditClick}>{isEditing ? "save" : "Edit"}</button>
+          <button onClick={handleEditClick}>{isEditing ? "Cancel" : "Edit"}</button>
+           <button onClick={handleSaveClick}>{isEditing ? "Save" : ""}</button>
         </li>
 
 

@@ -1,28 +1,29 @@
 import { useState } from "react"
 
-const initialGameboard = [
-    [null, null, null],
-    [null, null, null],
-    [null, null, null]
-]
+// const initialGameboard = [
+//     [null, null, null],
+//     [null, null, null],
+//     [null, null, null]
+// ]
 
-export default function GameBoard({ onPlayerChange, currentPlayer }) {
-    const [gameboard, setGameboard] = useState(initialGameboard);
+export default function GameBoard({ gameboard, onCellClick }) {
+    
+    // const [gameboard, setGameboard] = useState(initialGameboard);
     
 
-    function handleCellClick(rowIndex, cellIndex) {
+    // function handleCellClick(rowIndex, cellIndex) {
         
-        setGameboard(prevGameboard => {
-            console.log([...prevGameboard]);
+    //     setGameboard(prevGameboard => {
+    //         console.log([...prevGameboard]);
             
-            const newGameboard = [...prevGameboard.map(row => [...row])];
-            console.log(newGameboard);
+    //         const newGameboard = [...prevGameboard.map(row => [...row])];
+    //         console.log(newGameboard);
           
-            newGameboard[rowIndex][cellIndex] = currentPlayer;
-            return newGameboard;
-        });
-        onPlayerChange();
-    }
+    //         newGameboard[rowIndex][cellIndex] = currentPlayer;
+    //         return newGameboard;
+    //     });
+    //     onPlayerChange();
+    // }
 
     return (
         <ol id="game-board">
@@ -31,7 +32,7 @@ export default function GameBoard({ onPlayerChange, currentPlayer }) {
                     <ol>
                     {row.map((playerSymbol, cellIndex) => (
                         <li key={cellIndex} className="game-cell">
-                        <button key={cellIndex} className="game-cell" onClick={() => handleCellClick(rowIndex, cellIndex)}>
+                        <button key={cellIndex} className="game-cell" onClick={() => onCellClick(rowIndex, cellIndex)}>
                             {playerSymbol}
                         </button>
                         </li>
